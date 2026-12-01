@@ -1,0 +1,28 @@
+import { initI18n, t } from './i18n.js';
+import { setupContactForm } from './contact.js';
+
+function setupMenu() {
+  const button = document.querySelector('#nav-toggle');
+  const navigation = document.querySelector('#site-nav');
+  if (!button || !navigation) return;
+  const setMenu = (open) => {
+    document.body.classList.toggle('menu-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.dataset.i18n = open ? 'nav.menu.close' : 'nav.menu.open';
+    button.dataset.i18nAriaLabel = open ? 'nav.menu.close' : 'nav.menu.open';
+    button.setAttribute('aria-label', t(button.dataset.i18n));
+  };
+  button.dataset.i18nAriaLabel = 'nav.menu.open';
+  button.setAttribute('aria-label', t('nav.menu.open'));
+  button.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  navigation.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMenu(false);
+  });
+  window.addEventListener('languagechange', () => button.setAttribute('aria-label', t(button.dataset.i18n)));
+}
+
+initI18n();
+setupMenu();
+const contactForm = document.querySelector('.contact-form');
+if (contactForm instanceof HTMLFormElement) setupContactForm(contactForm);

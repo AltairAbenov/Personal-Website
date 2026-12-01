@@ -1,0 +1,14 @@
+{
+  "name": "altair-abenov-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite site",
+    "build": "vite build site --outDir dist",
+    "preview": "vite preview site"
+  },
+  "devDependencies": {
+    "vite": "^5.4.2"
+  }
+}
