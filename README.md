@@ -4,15 +4,14 @@ A plain static personal website in Kazakh, Russian, and English. It uses semanti
 
 ## Local use
 
-- npm run dev serves the site/ directory.
-- npm run build creates a static build in site/dist/.
+- npm start serves site/ at http://127.0.0.1:8080 (Python's built-in server). There is no build step: site/ is uploaded as-is.
 
 ## Testing
 
 The automated checks in tests/site-checks.mjs drive Chromium through Playwright (expected to be installed already; no extra packages are needed) against a local server that serves site/ as the web root:
 
 ```sh
-python3 -m http.server 8080 --bind 127.0.0.1 --directory site   # in a second terminal
+npm start                                                         # in a second terminal
 npm test                                                          # or: node tests/site-checks.mjs <baseUrl> [results.json]
 ```
 
@@ -26,6 +25,8 @@ The contact form does not use a server. A valid submission opens the visitor's o
 
 ## Hosting
 
-Upload the contents of site/ to an Apache host. Keep site/.htaccess enabled for the requested HTTPS redirect, headers, and 404 page.
+Upload the contents of site/ (including .htaccess) into the htdocs/ folder of the InfinityFree account with the File Manager or FTP. .htaccess provides the HTTPS redirect, security headers (CSP, nosniff, referrer policy) and the 404 page.
 
-Add the provided portrait at site/img/altair.jpg before publishing. No image placeholder is included.
+Hosted checks after each upload: `curl -sI http://<host>/` returns 301 to https; `curl -sI https://<host>/nope` returns 404 and the Content-Security-Policy header; open every page in kk/ru/en on a phone and a desktop.
+
+The portrait site/img/altair.jpg was supplied by the owner (160x200 JPEG, metadata removed).

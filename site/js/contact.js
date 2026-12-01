@@ -37,6 +37,7 @@ export function buildMailtoUrl(name, email, message) {
 export function setupContactForm(form) {
   const fields = Array.from(form.querySelectorAll('input, textarea')).filter((field) => field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement);
   const success = form.querySelector('.form-success');
+  form.hidden = false;
   fields.forEach((field) => field.addEventListener('blur', (event) => { if (!(event.relatedTarget instanceof HTMLButtonElement && event.relatedTarget.type === 'submit')) setError(field, getErrorKey(field)); }));
   window.addEventListener('languagechange', () => {
     fields.forEach((field) => {

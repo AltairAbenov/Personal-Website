@@ -17,7 +17,10 @@ function setupMenu() {
   button.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
   navigation.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setMenu(false);
+    if (event.key !== 'Escape' || !document.body.classList.contains('menu-open')) return;
+    const focusInMenu = navigation.contains(document.activeElement);
+    setMenu(false);
+    if (focusInMenu) button.focus();
   });
   window.addEventListener('languagechange', () => button.setAttribute('aria-label', t(button.dataset.i18n)));
 }

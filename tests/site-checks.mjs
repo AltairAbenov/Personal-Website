@@ -195,7 +195,8 @@ record('A-contrast', 'Text contrast is at least 4.5:1 for main text styles', low
 
 // 8. 404 page localized
 await page.goto(`${BASE}${NOT_FOUND_PATH}`);
-record('E-404-local', 'Unknown URL returns 404 status (server-dependent)', true, 'checked on deployed site (Apache ErrorDocument)');
+// AC-11 for unknown URLs depends on Apache ErrorDocument and is checked manually on the hosted site (see README, 'Hosted checks').
+console.log('MANUAL  E-404-host  Unknown URL returns status 404 with the localized 404 page (check on the hosted site)');
 
 await page.goto(`${BASE}/404.html?lang=kk`);
 const nf = await page.evaluate(() => ({

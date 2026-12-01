@@ -1,0 +1,302 @@
+[
+  {
+    "id": "S-index.html",
+    "name": "index.html: one h1, landmarks, skip link first, labels, alt, ids, rel, UTF-8",
+    "pass": true,
+    "detail": "{\"h1\":1,\"landmarks\":true,\"firstFocusable\":\"skip-link\",\"imgsNoAlt\":0,\"brokenImgs\":[],\"dupIds\":[],\"unlabeled\":0,\"extNoRel\":0,\"title\":\"Altair Abenov — Information Systems student\",\"lang\":\"en\",\"charset\":\"UTF-8\",\"missingKeys\":[]}"
+  },
+  {
+    "id": "S-education.html",
+    "name": "education.html: one h1, landmarks, skip link first, labels, alt, ids, rel, UTF-8",
+    "pass": true,
+    "detail": "{\"h1\":1,\"landmarks\":true,\"firstFocusable\":\"skip-link\",\"imgsNoAlt\":0,\"brokenImgs\":[],\"dupIds\":[],\"unlabeled\":0,\"extNoRel\":0,\"title\":\"Education — Altair Abenov\",\"lang\":\"en\",\"charset\":\"UTF-8\",\"missingKeys\":[]}"
+  },
+  {
+    "id": "S-projects.html",
+    "name": "projects.html: one h1, landmarks, skip link first, labels, alt, ids, rel, UTF-8",
+    "pass": true,
+    "detail": "{\"h1\":1,\"landmarks\":true,\"firstFocusable\":\"skip-link\",\"imgsNoAlt\":0,\"brokenImgs\":[],\"dupIds\":[],\"unlabeled\":0,\"extNoRel\":0,\"title\":\"Projects & Experience — Altair Abenov\",\"lang\":\"en\",\"charset\":\"UTF-8\",\"missingKeys\":[]}"
+  },
+  {
+    "id": "S-interests.html",
+    "name": "interests.html: one h1, landmarks, skip link first, labels, alt, ids, rel, UTF-8",
+    "pass": true,
+    "detail": "{\"h1\":1,\"landmarks\":true,\"firstFocusable\":\"skip-link\",\"imgsNoAlt\":0,\"brokenImgs\":[],\"dupIds\":[],\"unlabeled\":0,\"extNoRel\":0,\"title\":\"Interests & Activities — Altair Abenov\",\"lang\":\"en\",\"charset\":\"UTF-8\",\"missingKeys\":[]}"
+  },
+  {
+    "id": "S-plans.html",
+    "name": "plans.html: one h1, landmarks, skip link first, labels, alt, ids, rel, UTF-8",
+    "pass": true,
+    "detail": "{\"h1\":1,\"landmarks\":true,\"firstFocusable\":\"skip-link\",\"imgsNoAlt\":0,\"brokenImgs\":[],\"dupIds\":[],\"unlabeled\":0,\"extNoRel\":0,\"title\":\"Plans — Altair Abenov\",\"lang\":\"en\",\"charset\":\"UTF-8\",\"missingKeys\":[]}"
+  },
+  {
+    "id": "S-contact.html",
+    "name": "contact.html: one h1, landmarks, skip link first, labels, alt, ids, rel, UTF-8",
+    "pass": true,
+    "detail": "{\"h1\":1,\"landmarks\":true,\"firstFocusable\":\"skip-link\",\"imgsNoAlt\":0,\"brokenImgs\":[],\"dupIds\":[],\"unlabeled\":0,\"extNoRel\":0,\"title\":\"Contact — Altair Abenov\",\"lang\":\"en\",\"charset\":\"UTF-8\",\"missingKeys\":[]}"
+  },
+  {
+    "id": "S-404.html",
+    "name": "404.html: one h1, landmarks, skip link first, labels, alt, ids, rel, UTF-8",
+    "pass": true,
+    "detail": "{\"h1\":1,\"landmarks\":true,\"firstFocusable\":\"skip-link\",\"imgsNoAlt\":0,\"brokenImgs\":[],\"dupIds\":[],\"unlabeled\":0,\"extNoRel\":0,\"title\":\"Page not found — Altair Abenov\",\"lang\":\"en\",\"charset\":\"UTF-8\",\"missingKeys\":[]}"
+  },
+  {
+    "id": "L-index.html-kk",
+    "name": "index.html: switch to kk keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/index.html?lang=kk\",\"lang\":\"kk\",\"t\":\"Altair Abenov — Ақпараттық жүйелер студенті\",\"h1\":\"Altair Abenov\",\"nav\":\"Басты бет\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-index.html-ru",
+    "name": "index.html: switch to ru keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/index.html?lang=ru\",\"lang\":\"ru\",\"t\":\"Altair Abenov — студент информационных систем\",\"h1\":\"Altair Abenov\",\"nav\":\"Главная\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-education.html-kk",
+    "name": "education.html: switch to kk keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/education.html?lang=kk\",\"lang\":\"kk\",\"t\":\"Білім — Altair Abenov\",\"h1\":\"Білім\",\"nav\":\"Басты бет\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-education.html-ru",
+    "name": "education.html: switch to ru keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/education.html?lang=ru\",\"lang\":\"ru\",\"t\":\"Образование — Altair Abenov\",\"h1\":\"Образование\",\"nav\":\"Главная\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-projects.html-kk",
+    "name": "projects.html: switch to kk keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/projects.html?lang=kk\",\"lang\":\"kk\",\"t\":\"Жобалар және тәжірибе — Altair Abenov\",\"h1\":\"Жобалар және тәжірибе\",\"nav\":\"Басты бет\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-projects.html-ru",
+    "name": "projects.html: switch to ru keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/projects.html?lang=ru\",\"lang\":\"ru\",\"t\":\"Проекты и опыт — Altair Abenov\",\"h1\":\"Проекты и опыт\",\"nav\":\"Главная\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-interests.html-kk",
+    "name": "interests.html: switch to kk keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/interests.html?lang=kk\",\"lang\":\"kk\",\"t\":\"Қызығушылықтар және қызмет — Altair Abenov\",\"h1\":\"Қызығушылықтар және қызмет\",\"nav\":\"Басты бет\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-interests.html-ru",
+    "name": "interests.html: switch to ru keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/interests.html?lang=ru\",\"lang\":\"ru\",\"t\":\"Интересы и деятельность — Altair Abenov\",\"h1\":\"Интересы и деятельность\",\"nav\":\"Главная\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-plans.html-kk",
+    "name": "plans.html: switch to kk keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/plans.html?lang=kk\",\"lang\":\"kk\",\"t\":\"Жоспарлар — Altair Abenov\",\"h1\":\"Жоспарлар\",\"nav\":\"Басты бет\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-plans.html-ru",
+    "name": "plans.html: switch to ru keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/plans.html?lang=ru\",\"lang\":\"ru\",\"t\":\"Планы — Altair Abenov\",\"h1\":\"Планы\",\"nav\":\"Главная\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-contact.html-kk",
+    "name": "contact.html: switch to kk keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/contact.html?lang=kk\",\"lang\":\"kk\",\"t\":\"Байланыс — Altair Abenov\",\"h1\":\"Байланыс\",\"nav\":\"Басты бет\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-contact.html-ru",
+    "name": "contact.html: switch to ru keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/contact.html?lang=ru\",\"lang\":\"ru\",\"t\":\"Контакты — Altair Abenov\",\"h1\":\"Контакты\",\"nav\":\"Главная\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-persist",
+    "name": "Language persists via localStorage on a page opened without ?lang",
+    "pass": true,
+    "detail": "kk"
+  },
+  {
+    "id": "L-links",
+    "name": "Internal links carry the current language",
+    "pass": true,
+    "detail": "/education.html?lang=ru"
+  },
+  {
+    "id": "D-keys",
+    "name": "EN/RU/KK dictionaries have identical keys and no empty strings",
+    "pass": true,
+    "detail": "{\"same\":true,\"counts\":[135,135,135],\"empty\":[]}"
+  },
+  {
+    "id": "R-320",
+    "name": "No horizontal scroll at 320px on 7 pages x 3 languages",
+    "pass": true,
+    "detail": "max overflow 0px"
+  },
+  {
+    "id": "R-360",
+    "name": "No horizontal scroll at 360px on 7 pages x 3 languages",
+    "pass": true,
+    "detail": "max overflow 0px"
+  },
+  {
+    "id": "R-768",
+    "name": "No horizontal scroll at 768px on 7 pages x 3 languages",
+    "pass": true,
+    "detail": "max overflow 0px"
+  },
+  {
+    "id": "R-1366",
+    "name": "No horizontal scroll at 1366px on 7 pages x 3 languages",
+    "pass": true,
+    "detail": "max overflow 0px"
+  },
+  {
+    "id": "R-menu",
+    "name": "At 360px the menu is collapsed and the toggle opens it (aria-expanded=true)",
+    "pass": true,
+    "detail": "{\"navHidden\":true,\"shown\":true,\"expanded\":\"true\"}"
+  },
+  {
+    "id": "K-skip",
+    "name": "First Tab focuses a visible skip link",
+    "pass": true,
+    "detail": "{\"cls\":\"skip-link\",\"visible\":true,\"outline\":\"solid\"}"
+  },
+  {
+    "id": "F-empty-en",
+    "name": "Empty form shows 3 localized errors (en) and focuses name",
+    "pass": true,
+    "detail": "{\"errors\":[\"Please enter your name.\",\"Please enter your e-mail address.\",\"Please enter a message.\"],\"focus\":\"name\",\"invalid\":3}"
+  },
+  {
+    "id": "F-empty-ru",
+    "name": "Empty form shows 3 localized errors (ru) and focuses name",
+    "pass": true,
+    "detail": "{\"errors\":[\"Введите имя.\",\"Введите адрес электронной почты.\",\"Введите сообщение.\"],\"focus\":\"name\",\"invalid\":3}"
+  },
+  {
+    "id": "F-empty-kk",
+    "name": "Empty form shows 3 localized errors (kk) and focuses name",
+    "pass": true,
+    "detail": "{\"errors\":[\"Атыңызды енгізіңіз.\",\"Электрондық пошта мекенжайын енгізіңіз.\",\"Хабарлама енгізіңіз.\"],\"focus\":\"name\",\"invalid\":3}"
+  },
+  {
+    "id": "F-invalid",
+    "name": "Invalid e-mail and too-short message are rejected",
+    "pass": true,
+    "detail": "[\"email-error\",\"message-error\"]"
+  },
+  {
+    "id": "F-valid",
+    "name": "Valid form opens a mailto draft with subject/body, shows success, sends nothing to a server",
+    "pass": true,
+    "detail": "{\"builder\":\"mailto:alt_abenov@kbtu.kz?subject=Website%20contact%20from%20Test%20Visitor&body=Name%3A%20Test%20Visitor%0AE-mail%3A%20visitor%40example.com%0A%0AHello%20Altair%2C%20this%20is%20a%20test.\",\"success\":{\"shown\":true,\"visibleErrors\":[],\"ariaInvalid\":0},\"mailto\":\"mailto:alt_abenov@kbtu.kz?subject=Website%20contact%20from%20Test%20Visitor&body=Name%3A%20Test%20Visitor%0AE-mail%3A%20visitor%40example.com%0A%0AHello%20Altair%2C%20this%20is%20a%20test%20message%20%3Cb%3Ebold%3C%2Fb%3E.\",\"otherRequests\":[],\"stayed\":true}"
+  },
+  {
+    "id": "F-mailto",
+    "name": "buildMailtoUrl encodes Cyrillic, &, ?, #, %, newlines; recipient is alt_abenov@kbtu.kz",
+    "pass": true,
+    "detail": "{\"url\":\"mailto:alt_abenov@kbtu.kz?subject=Website%20contact%20from%20%D0%90%D0%BB%D1%82%D0%B0%D0%B8%D1%80%20%26%20Co%3F%20%231%20100%25&body=Name%3A%20%D0%90%D0%BB%D1%82%D0%B0%D0%B8%D1%80%20%26%20Co%3F%20%231%20100%25%0AE-mail%3A%20%D1%82%D0%B5%D1%81%D1%82%2Ba%40b.kz%0A%0A%D0%A1%D3%99%D0%BB%D0%B5%D0%BC!%20A%26B%20%3F%20%23hash%2050%25%20done%0A%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%81%D1%82%D1%80%D0%BE%D0%BA%D0%B0%0D%0Aend%20%2520%20%2B%20%3D%20%3B\",\"to\":\"alt_abenov@kbtu.kz\",\"subject\":\"Website contact from Алтаир & Co? #1 100%\",\"body\":\"Name: Алтаир & Co? #1 100%\\nE-mail: тест+a@b.kz\\n\\nСәлем! A&B ? #hash 50% done\\nНовая строка\\r\\nend %20 + = ;\",\"rawSafe\":true}"
+  },
+  {
+    "id": "F-lang-errors-ru",
+    "name": "Empty-form errors shown in ru, then switch to kk with the language",
+    "pass": true,
+    "detail": "{\"first\":[\"Введите имя.\",\"Введите адрес электронной почты.\",\"Введите сообщение.\"],\"second\":[\"Атыңызды енгізіңіз.\",\"Электрондық пошта мекенжайын енгізіңіз.\",\"Хабарлама енгізіңіз.\"]}"
+  },
+  {
+    "id": "F-lang-errors-kk",
+    "name": "Empty-form errors shown in kk, then switch to ru with the language",
+    "pass": true,
+    "detail": "{\"first\":[\"Атыңызды енгізіңіз.\",\"Электрондық пошта мекенжайын енгізіңіз.\",\"Хабарлама енгізіңіз.\"],\"second\":[\"Введите имя.\",\"Введите адрес электронной почты.\",\"Введите сообщение.\"]}"
+  },
+  {
+    "id": "A-contrast",
+    "name": "Text contrast is at least 4.5:1 for main text styles",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "id": "E-404-lang",
+    "name": "404.html?lang=kk shows the Kazakh heading from kk.js and links to index.html",
+    "pass": true,
+    "detail": "{\"lang\":\"kk\",\"h1\":\"Бұл бет табылмады\",\"kk\":\"Бұл бет табылмады\",\"en\":\"This page could not be found\",\"home\":1}"
+  },
+  {
+    "id": "M-meta-index.html",
+    "name": "index.html: title, meta description and html lang match en/ru/kk dictionaries",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "id": "M-meta-education.html",
+    "name": "education.html: title, meta description and html lang match en/ru/kk dictionaries",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "id": "M-meta-projects.html",
+    "name": "projects.html: title, meta description and html lang match en/ru/kk dictionaries",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "id": "M-meta-interests.html",
+    "name": "interests.html: title, meta description and html lang match en/ru/kk dictionaries",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "id": "M-meta-plans.html",
+    "name": "plans.html: title, meta description and html lang match en/ru/kk dictionaries",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "id": "M-meta-contact.html",
+    "name": "contact.html: title, meta description and html lang match en/ru/kk dictionaries",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "id": "M-meta-404.html",
+    "name": "404.html: title, meta description and html lang match en/ru/kk dictionaries",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "id": "T-targets-320",
+    "name": "At 320px menu toggle and language buttons are at least 44x44px on 7 pages",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "id": "T-targets-360",
+    "name": "At 360px menu toggle and language buttons are at least 44x44px on 7 pages",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "id": "T-targets-767",
+    "name": "At 767px menu toggle and language buttons are at least 44x44px on 7 pages",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "id": "C-console",
+    "name": "No JavaScript errors in the console on any page",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "id": "C-requests",
+    "name": "No failed requests (missing CSS, JS, images)",
+    "pass": true,
+    "detail": "[]"
+  }
+]

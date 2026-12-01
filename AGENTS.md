@@ -6,8 +6,8 @@ This project is a plain, multilingual personal website for Altair Abenov. The de
 
 ## Commands
 
-- npm run dev — serve the site/ folder locally with Vite.
-- npm run build — build the static site from site/ into site/dist/.
+- npm start — serve site/ at http://127.0.0.1:8080 with Python's built-in server (no build step; site/ is deployed as-is).
+- npm test — run the Playwright checks in tests/site-checks.mjs against that server (Playwright must already be installed).
 
 ## Conventions
 
@@ -19,6 +19,19 @@ This project is a plain, multilingual personal website for Altair Abenov. The de
 - Keep external links safe with target="_blank" rel="noopener noreferrer".
 - Preserve keyboard access, visible focus styles, reduced-motion support, responsive behavior, and readable contrast.
 - Do not add cookies, analytics, trackers, web fonts, frameworks, CSS libraries, inline scripts, or CDN resources.
+
+## Facts (the only content allowed on the site)
+
+- Name: Altair Abenov.
+- Role: 3rd-year Information Systems student at Kazakh-British Technical University (KBTU), Almaty, Kazakhstan; studying at KBTU since 2024.
+- Previous school: Gymnasium No. 56, Almaty; graduated in 2024.
+- Completed subjects: Introduction to Machine Learning (I built machine-learning models); Algorithms and Data Structures; Databases; Programming Principles; Information and Communication Technologies (ICT); Calculus 1; Calculus 2. For subjects other than ML write only a neutral one-line description of what the subject covers, without claiming results.
+- Interests: finance, anti-fraud, machine learning.
+- Work experience (also counts as my achievement and extracurricular activity): Kafe Soft KZ — I set up equipment and software for cafes and restaurants. No dates.
+- Project 1: Personal Finance Tracker (spring 2026, team project of 2 students; do NOT name the teammate). Web app to track income and expenses, plan budgets, set goals and analyse spending with charts. Stack: Angular (frontend), Django REST (backend), SQLite. My part: Angular frontend pages (login, registration, dashboard, transactions, budgets, categories), connecting the frontend to the Django REST API, and bug fixing. Link: https://github.com/AltairAbenov/Web-Project
+- Project 2: Smart Campus Room Availability Checker — Software Engineering course project (autumn 2026) built with an AI coding agent in Bolt.new: React + TypeScript, automated tests with Vitest, agentic code review, and a comparison with a low-code version in Microsoft Power Apps. No public link.
+- Plans: exchange semester at Bahçeşehir University (Istanbul, Türkiye), planned for spring 2027; after my bachelor's degree, I plan to apply for a master's programme in Data Science in Italy.
+- Contact: alt_abenov@kbtu.kz ; GitHub: https://github.com/AltairAbenov
 
 ## Acceptance criteria
 
