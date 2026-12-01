@@ -129,7 +129,7 @@ window.I18N_EN = {
   "form.error.message.length": "Message must be 10–1000 characters.",
   "form.success": "Your e-mail program should open with a prepared message.",
   "privacy.title": "Privacy statement",
-  "privacy.text": "This site itself sets no cookies and uses no analytics or trackers. Only the language choice is kept in the browser’s localStorage. The form does not store or send data — it only opens the visitor’s own e-mail program. The free host (InfinityFree) may set a technical cookie for bot protection and keeps standard server logs (IP address, requested page, browser).",
+  "privacy.text": "This site itself sets no cookies and uses no analytics or trackers. Only the language choice is kept in the browser’s localStorage. The form does not store or send data — it only opens the visitor’s own e-mail program. The free host InfinityFree sets one technical cookie (__test) to protect the site from bots and keeps standard server logs (IP address, requested page, browser).",
   "page.404.eyebrow": "Error 404",
   "page.404.title": "This page could not be found",
   "page.404.text": "The address may be incorrect or the page may have moved.",
