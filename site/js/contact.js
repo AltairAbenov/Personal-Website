@@ -28,6 +28,12 @@ function setError(field, key) {
   field.setAttribute('aria-invalid', String(Boolean(key)));
 }
 
+export function buildMailtoUrl(name, email, message) {
+  const subject = 'Website contact from ' + name;
+  const body = 'Name: ' + name + '\nE-mail: ' + email + '\n\n' + message;
+  return 'mailto:alt_abenov@kbtu.kz?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+
 export function setupContactForm(form) {
   const fields = Array.from(form.querySelectorAll('input, textarea')).filter((field) => field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement);
   const success = form.querySelector('.form-success');
@@ -55,12 +61,10 @@ export function setupContactForm(form) {
     const name = String(values.get('name')).trim();
     const email = String(values.get('email')).trim();
     const message = String(values.get('message')).trim();
-    const subject = 'Website contact from ' + name;
-    const body = 'Name: ' + name + '\nE-mail: ' + email + '\n\n' + message;
     if (success instanceof HTMLElement) {
       success.textContent = t('form.success');
       success.hidden = false;
     }
-    window.location.href = 'mailto:alt_abenov@kbtu.kz?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    window.location.href = buildMailtoUrl(name, email, message);
   });
 }
