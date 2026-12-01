@@ -1,12 +1,14 @@
 # E1 – Planning exchange with Claude (1 Dec 2026, 15:30–15:45)
 
+Note: responses 1 and 2 are shortened (marked […]); their complete text was not saved before the chat history was compacted. The prompts are exact. Because of this, E1 is listed as an additional exchange, and the six complete exchanges are E2–E7.
+
 Tool: Claude (Anthropic) in the Claude app (agent mode), model family Claude Opus 5.5.
 
 ## Prompt 1 (my exact message, with the TSIS #01 brief PDF attached)
 > Привет, нужно сделать тсис
 > Очень внимательно выполняй все таски, поскольку если будут допущения работу не примут
 
-## Response 1 (Claude, complete)
+## Response 1 (Claude, abridged)
 Claude read all 54 slides and, instead of generating code, asked for the facts it must not invent:
 
 > Прочитал все 54 слайда. Это большая работа: сайт на трёх языках с хостингом на InfinityFree и 5 файлов на сдачу (отчёт, исходники, AI-evidence, Demo.txt, презентация .pptx). Дедлайн 6 декабря, 23:59.
@@ -18,7 +20,7 @@ Claude read all 54 slides and, instead of generating code, asked for the facts i
 ## Prompt 2 (my exact message)
 > А для чего личная информация?
 
-## Response 2 (Claude, complete)
+## Response 2 (Claude, abridged)
 > Задание прямо требует сайт о тебе: «Vibe-Coded Personal Website». В слайде «Required website content» перечислено, что обязательно должно быть на сайте: […] Там же сказано: «Use truthful information». Информация должна быть правдивой, а «fabricated claims» в Task 4 считаются ошибкой. Поэтому выдумать за тебя школу, хобби или достижения я не могу: такую работу не примут. При этом нужно только то, что ты сам готов показать публично. Телефон, адрес, оценки и документы, наоборот, публиковать запрещено. […]
 
 ## Prompt 3 (my exact message, with my portrait photo)
