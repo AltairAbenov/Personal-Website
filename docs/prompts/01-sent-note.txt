@@ -1,0 +1,3 @@
+Chat message typed together with the pasted prompt (Bolt turned the long paste into an attached text block):
+"Build my personal website exactly as specified in the pasted requirements (attached text) and use the attached photo only to write the alt text."
+Sent: 2026-12-01 ~15:50 (Asia/Almaty), Bolt.new Standard mode, new project.

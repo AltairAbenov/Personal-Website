@@ -1,0 +1,28 @@
+flowchart LR
+  subgraph Pages["HTML pages (semantic markup, English fallback text)"]
+    IDX[index.html]
+    EDU[education.html]
+    PRJ[projects.html]
+    INT[interests.html]
+    PLN[plans.html]
+    CON[contact.html]
+    NF[404.html]
+  end
+  subgraph Assets
+    CSS["css/styles.css (layout, theme variables, responsive rules)"]
+    I18N["js/i18n.js (language detection, persistence, applying strings)"]
+    NAV["js/nav.js (mobile menu toggle, current page)"]
+    FORM["js/contact.js (form validation, mailto)"]
+    DICT["lang/en.js, ru.js, kk.js (translation dictionaries)"]
+    IMG["img/altair.jpg (compressed portrait)"]
+  end
+  HT[".htaccess (HTTPS redirect, 404, headers)"]
+  Pages --> CSS
+  Pages --> I18N
+  Pages --> NAV
+  CON --> FORM
+  I18N --> DICT
+  FORM --> I18N
+  IDX --> IMG
+  HT -.-> Pages
+  FORM -- "opens visitor's e-mail program" --> MAIL[(mailto: alt_abenov@kbtu.kz)]

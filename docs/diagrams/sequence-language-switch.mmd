@@ -1,0 +1,25 @@
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser (page HTML)
+  participant I as i18n.js
+  participant D as Dictionary (lang/kk.js, ru.js, en.js)
+  participant S as localStorage
+  V->>B: Opens education.html?lang=kk
+  B->>I: DOMContentLoaded
+  I->>I: Read ?lang from URL
+  alt ?lang is kk, ru or en
+    I->>S: Save chosen language
+  else no valid ?lang
+    I->>S: Read saved language
+    S-->>I: saved value or nothing
+    I->>I: Fall back to en
+  end
+  I->>D: Get strings for the language
+  D-->>I: Key-value strings
+  I->>B: Set html lang, title, meta description
+  I->>B: Fill every [data-i18n] element with textContent
+  I->>B: Mark the active language button
+  V->>B: Clicks "Rus"
+  B->>I: Language button click
+  I->>S: Save "ru"
+  I->>B: Re-apply strings in place, same page, URL ?lang=ru
