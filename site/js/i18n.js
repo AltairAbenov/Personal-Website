@@ -72,12 +72,16 @@ export function applyLanguage(language) {
   window.dispatchEvent(new CustomEvent('languagechange', { detail: language }));
 }
 
-function selectLanguage(language) {
+function storeLanguage(language) {
   try {
     window.localStorage.setItem('lang', language);
   } catch {
     // The site still works if browser storage is unavailable.
   }
+}
+
+function selectLanguage(language) {
+  storeLanguage(language);
   const url = new URL(window.location.href);
   url.searchParams.set('lang', language);
   window.history.replaceState({}, '', url.pathname + url.search + url.hash);
@@ -85,7 +89,9 @@ function selectLanguage(language) {
 }
 
 export function initI18n() {
-  const language = languageFromUrl() || readStoredLanguage() || 'en';
+  const urlLanguage = languageFromUrl();
+  if (urlLanguage) storeLanguage(urlLanguage);
+  const language = urlLanguage || readStoredLanguage() || 'en';
   document.querySelectorAll('[data-lang]').forEach((button) => button.addEventListener('click', () => selectLanguage(button.dataset.lang)));
   applyLanguage(language);
   return language;

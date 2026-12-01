@@ -1,0 +1,224 @@
+[
+  {
+    "id": "S-index.html",
+    "name": "index.html: one h1, landmarks, skip link first, labels, alt, ids, rel, UTF-8",
+    "pass": true,
+    "detail": "{\"h1\":1,\"landmarks\":true,\"firstFocusable\":\"skip-link\",\"imgsNoAlt\":0,\"brokenImgs\":[],\"dupIds\":[],\"unlabeled\":0,\"extNoRel\":0,\"title\":\"Altair Abenov — Information Systems student\",\"lang\":\"en\",\"charset\":\"UTF-8\",\"missingKeys\":[]}"
+  },
+  {
+    "id": "S-education.html",
+    "name": "education.html: one h1, landmarks, skip link first, labels, alt, ids, rel, UTF-8",
+    "pass": true,
+    "detail": "{\"h1\":1,\"landmarks\":true,\"firstFocusable\":\"skip-link\",\"imgsNoAlt\":0,\"brokenImgs\":[],\"dupIds\":[],\"unlabeled\":0,\"extNoRel\":0,\"title\":\"Education — Altair Abenov\",\"lang\":\"en\",\"charset\":\"UTF-8\",\"missingKeys\":[]}"
+  },
+  {
+    "id": "S-projects.html",
+    "name": "projects.html: one h1, landmarks, skip link first, labels, alt, ids, rel, UTF-8",
+    "pass": true,
+    "detail": "{\"h1\":1,\"landmarks\":true,\"firstFocusable\":\"skip-link\",\"imgsNoAlt\":0,\"brokenImgs\":[],\"dupIds\":[],\"unlabeled\":0,\"extNoRel\":0,\"title\":\"Projects & Experience — Altair Abenov\",\"lang\":\"en\",\"charset\":\"UTF-8\",\"missingKeys\":[]}"
+  },
+  {
+    "id": "S-interests.html",
+    "name": "interests.html: one h1, landmarks, skip link first, labels, alt, ids, rel, UTF-8",
+    "pass": true,
+    "detail": "{\"h1\":1,\"landmarks\":true,\"firstFocusable\":\"skip-link\",\"imgsNoAlt\":0,\"brokenImgs\":[],\"dupIds\":[],\"unlabeled\":0,\"extNoRel\":0,\"title\":\"Interests & Activities — Altair Abenov\",\"lang\":\"en\",\"charset\":\"UTF-8\",\"missingKeys\":[]}"
+  },
+  {
+    "id": "S-plans.html",
+    "name": "plans.html: one h1, landmarks, skip link first, labels, alt, ids, rel, UTF-8",
+    "pass": true,
+    "detail": "{\"h1\":1,\"landmarks\":true,\"firstFocusable\":\"skip-link\",\"imgsNoAlt\":0,\"brokenImgs\":[],\"dupIds\":[],\"unlabeled\":0,\"extNoRel\":0,\"title\":\"Plans — Altair Abenov\",\"lang\":\"en\",\"charset\":\"UTF-8\",\"missingKeys\":[]}"
+  },
+  {
+    "id": "S-contact.html",
+    "name": "contact.html: one h1, landmarks, skip link first, labels, alt, ids, rel, UTF-8",
+    "pass": true,
+    "detail": "{\"h1\":1,\"landmarks\":true,\"firstFocusable\":\"skip-link\",\"imgsNoAlt\":0,\"brokenImgs\":[],\"dupIds\":[],\"unlabeled\":0,\"extNoRel\":0,\"title\":\"Contact — Altair Abenov\",\"lang\":\"en\",\"charset\":\"UTF-8\",\"missingKeys\":[]}"
+  },
+  {
+    "id": "S-404.html",
+    "name": "404.html: one h1, landmarks, skip link first, labels, alt, ids, rel, UTF-8",
+    "pass": true,
+    "detail": "{\"h1\":1,\"landmarks\":true,\"firstFocusable\":\"skip-link\",\"imgsNoAlt\":0,\"brokenImgs\":[],\"dupIds\":[],\"unlabeled\":0,\"extNoRel\":0,\"title\":\"Page not found — Altair Abenov\",\"lang\":\"en\",\"charset\":\"UTF-8\",\"missingKeys\":[]}"
+  },
+  {
+    "id": "L-index.html-kk",
+    "name": "index.html: switch to kk keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/index.html?lang=kk\",\"lang\":\"kk\",\"t\":\"Altair Abenov — Ақпараттық жүйелер студенті\",\"h1\":\"Altair Abenov\",\"nav\":\"Басты бет\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-index.html-ru",
+    "name": "index.html: switch to ru keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/index.html?lang=ru\",\"lang\":\"ru\",\"t\":\"Altair Abenov — студент информационных систем\",\"h1\":\"Altair Abenov\",\"nav\":\"Главная\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-education.html-kk",
+    "name": "education.html: switch to kk keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/education.html?lang=kk\",\"lang\":\"kk\",\"t\":\"Білім — Altair Abenov\",\"h1\":\"Білім\",\"nav\":\"Басты бет\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-education.html-ru",
+    "name": "education.html: switch to ru keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/education.html?lang=ru\",\"lang\":\"ru\",\"t\":\"Образование — Altair Abenov\",\"h1\":\"Образование\",\"nav\":\"Главная\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-projects.html-kk",
+    "name": "projects.html: switch to kk keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/projects.html?lang=kk\",\"lang\":\"kk\",\"t\":\"Жобалар және тәжірибе — Altair Abenov\",\"h1\":\"Жобалар және тәжірибе\",\"nav\":\"Басты бет\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-projects.html-ru",
+    "name": "projects.html: switch to ru keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/projects.html?lang=ru\",\"lang\":\"ru\",\"t\":\"Проекты и опыт — Altair Abenov\",\"h1\":\"Проекты и опыт\",\"nav\":\"Главная\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-interests.html-kk",
+    "name": "interests.html: switch to kk keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/interests.html?lang=kk\",\"lang\":\"kk\",\"t\":\"Қызығушылықтар және қызмет — Altair Abenov\",\"h1\":\"Қызығушылықтар және қызмет\",\"nav\":\"Басты бет\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-interests.html-ru",
+    "name": "interests.html: switch to ru keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/interests.html?lang=ru\",\"lang\":\"ru\",\"t\":\"Интересы и деятельность — Altair Abenov\",\"h1\":\"Интересы и деятельность\",\"nav\":\"Главная\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-plans.html-kk",
+    "name": "plans.html: switch to kk keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/plans.html?lang=kk\",\"lang\":\"kk\",\"t\":\"Жоспарлар — Altair Abenov\",\"h1\":\"Жоспарлар\",\"nav\":\"Басты бет\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-plans.html-ru",
+    "name": "plans.html: switch to ru keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/plans.html?lang=ru\",\"lang\":\"ru\",\"t\":\"Планы — Altair Abenov\",\"h1\":\"Планы\",\"nav\":\"Главная\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-contact.html-kk",
+    "name": "contact.html: switch to kk keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/contact.html?lang=kk\",\"lang\":\"kk\",\"t\":\"Байланыс — Altair Abenov\",\"h1\":\"Байланыс\",\"nav\":\"Басты бет\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-contact.html-ru",
+    "name": "contact.html: switch to ru keeps page and translates",
+    "pass": true,
+    "detail": "{\"url\":\"/contact.html?lang=ru\",\"lang\":\"ru\",\"t\":\"Контакты — Altair Abenov\",\"h1\":\"Контакты\",\"nav\":\"Главная\",\"untranslated\":0}"
+  },
+  {
+    "id": "L-persist",
+    "name": "Language persists via localStorage on a page opened without ?lang",
+    "pass": true,
+    "detail": "kk"
+  },
+  {
+    "id": "L-links",
+    "name": "Internal links carry the current language",
+    "pass": true,
+    "detail": "/education.html?lang=ru"
+  },
+  {
+    "id": "D-keys",
+    "name": "EN/RU/KK dictionaries have identical keys and no empty strings",
+    "pass": true,
+    "detail": "{\"same\":true,\"counts\":[135,135,135],\"empty\":[]}"
+  },
+  {
+    "id": "R-320",
+    "name": "No horizontal scroll at 320px on 7 pages x 3 languages",
+    "pass": true,
+    "detail": "max overflow 0px"
+  },
+  {
+    "id": "R-360",
+    "name": "No horizontal scroll at 360px on 7 pages x 3 languages",
+    "pass": true,
+    "detail": "max overflow 0px"
+  },
+  {
+    "id": "R-768",
+    "name": "No horizontal scroll at 768px on 7 pages x 3 languages",
+    "pass": true,
+    "detail": "max overflow 0px"
+  },
+  {
+    "id": "R-1366",
+    "name": "No horizontal scroll at 1366px on 7 pages x 3 languages",
+    "pass": true,
+    "detail": "max overflow 0px"
+  },
+  {
+    "id": "R-menu",
+    "name": "At 360px the menu is collapsed and the toggle opens it (aria-expanded=true)",
+    "pass": true,
+    "detail": "{\"navHidden\":true,\"shown\":true,\"expanded\":\"true\"}"
+  },
+  {
+    "id": "K-skip",
+    "name": "First Tab focuses a visible skip link",
+    "pass": false,
+    "detail": "{\"cls\":\"skip-link\",\"visible\":false,\"outline\":\"solid\"}"
+  },
+  {
+    "id": "F-empty-en",
+    "name": "Empty form shows 3 localized errors (en) and focuses name",
+    "pass": true,
+    "detail": "{\"errors\":[\"Please enter your name.\",\"Please enter your e-mail address.\",\"Please enter a message.\"],\"focus\":\"name\",\"invalid\":3}"
+  },
+  {
+    "id": "F-empty-ru",
+    "name": "Empty form shows 3 localized errors (ru) and focuses name",
+    "pass": true,
+    "detail": "{\"errors\":[\"Введите имя.\",\"Введите адрес электронной почты.\",\"Введите сообщение.\"],\"focus\":\"name\",\"invalid\":3}"
+  },
+  {
+    "id": "F-empty-kk",
+    "name": "Empty form shows 3 localized errors (kk) and focuses name",
+    "pass": true,
+    "detail": "{\"errors\":[\"Атыңызды енгізіңіз.\",\"Электрондық пошта мекенжайын енгізіңіз.\",\"Хабарлама енгізіңіз.\"],\"focus\":\"name\",\"invalid\":3}"
+  },
+  {
+    "id": "F-invalid",
+    "name": "Invalid e-mail and too-short message are rejected",
+    "pass": true,
+    "detail": "[\"email-error\",\"message-error\"]"
+  },
+  {
+    "id": "F-valid",
+    "name": "Valid form opens a mailto draft with subject/body, shows success, sends nothing to a server",
+    "pass": false,
+    "detail": "{\"success\":{\"shown\":false,\"text\":\"Your e-mail program should open with a prepared message.\",\"patchFailed\":\"TypeError: Cannot redefine property: href\"},\"mailto\":null,\"postedToServer\":0}"
+  },
+  {
+    "id": "A-contrast",
+    "name": "Text contrast is at least 4.5:1 for main text styles",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "id": "E-404-local",
+    "name": "Unknown URL returns 404 status (server-dependent)",
+    "pass": true,
+    "detail": "checked on deployed site (Apache ErrorDocument)"
+  },
+  {
+    "id": "C-console",
+    "name": "No JavaScript errors in the console on any page",
+    "pass": false,
+    "detail": "[\"Failed to load resource: the server responded with a status of 404 (File not found)\"]"
+  },
+  {
+    "id": "C-requests",
+    "name": "No failed requests (missing CSS, JS, images)",
+    "pass": true,
+    "detail": "[]"
+  }
+]
