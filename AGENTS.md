@@ -11,6 +11,8 @@ This project is a plain, multilingual personal website for Altair Abenov. The de
 
 ## Conventions
 
+- Cache busting: every link to css/style.css and js/main.js, and every import of js/*.js and lang/*.js, carries the same `?v=<release>` (currently 1.1). Bump it in all files on every release, otherwise returning visitors keep old cached copies.
+
 - Use semantic HTML5 and one shared stylesheet at site/css/style.css.
 - Keep behavior in small vanilla JavaScript modules under site/js/.
 - Keep all user-facing strings in the three language dictionaries under site/lang/; dictionary keys must stay identical.

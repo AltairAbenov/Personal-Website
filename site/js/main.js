@@ -1,5 +1,5 @@
-import { initI18n, t } from './i18n.js';
-import { setupContactForm } from './contact.js';
+import { initI18n, t } from './i18n.js?v=1.2';
+import { setupContactForm } from './contact.js?v=1.2';
 
 function setupMenu() {
   const button = document.querySelector('#nav-toggle');
