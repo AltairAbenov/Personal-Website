@@ -24,10 +24,13 @@ const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1366, height: 900 } });
 const page = await ctx.newPage();
 const consoleErrors = [];
-page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
-page.on('pageerror', (e) => consoleErrors.push(e.message));
+const NOT_FOUND_PATH = '/does-not-exist.html';
+page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push({ text: m.text(), url: m.location().url || '' }); });
+page.on('pageerror', (e) => consoleErrors.push({ text: e.message, url: '' }));
+// The only console error we expect is Chromium's resource error for the deliberate 404 request below.
+const isExpected404 = (e) => e.url === BASE + NOT_FOUND_PATH && /^Failed to load resource: .*status of 404\b/.test(e.text);
 const failedRequests = [];
-page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/does-not-exist.html')) failedRequests.push(r.status() + ' ' + r.url()); });
+page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith(NOT_FOUND_PATH)) failedRequests.push(r.status() + ' ' + r.url()); });
 
 // 1. Structure and accessibility basics on every page
 for (const p of PAGES) {
@@ -102,6 +105,8 @@ await page.setViewportSize({ width: 1366, height: 900 });
 // 5. Keyboard: first Tab focuses skip link and it is visible
 await page.goto(`${BASE}/projects.html?lang=en`);
 await page.keyboard.press('Tab');
+// The skip link slides in with a CSS transform transition; wait until it is on screen (or time out and report).
+await page.waitForFunction(() => { const a = document.activeElement; return a && a.classList.contains('skip-link') && a.getBoundingClientRect().top >= 0 && a.getAnimations().length === 0; }, null, { timeout: 2000 }).catch(() => {});
 const skip = await page.evaluate(() => { const a = document.activeElement; const r = a.getBoundingClientRect(); return { cls: a.className, visible: r.top >= 0 && r.bottom > 0, outline: getComputedStyle(a).outlineStyle }; });
 record('K-skip', 'First Tab focuses a visible skip link', skip.cls === 'skip-link' && skip.visible, JSON.stringify(skip));
 
@@ -120,27 +125,63 @@ await page.fill('#message', 'short');
 await page.click('.contact-form button[type="submit"]');
 const invalid = await page.evaluate(() => [...document.querySelectorAll('.field-error')].filter((e) => !e.hidden).map((e) => e.id));
 record('F-invalid', 'Invalid e-mail and too-short message are rejected', invalid.includes('email-error') && invalid.includes('message-error') && !invalid.includes('name-error'), JSON.stringify(invalid));
-// valid submit: capture the mailto navigation instead of leaving the page
-await page.evaluate(() => { window.__mailto = null; });
+// valid submit: (a) check the pure mailto builder, (b) submit and observe the mailto navigation request without patching location
+const builder = await page.evaluate(async () => {
+  const { buildMailtoUrl } = await import('/js/contact.js');
+  return buildMailtoUrl('Test Visitor', 'visitor@example.com', 'Hello Altair, this is a test.');
+});
+const expectedMailto = 'mailto:alt_abenov@kbtu.kz?subject=Website%20contact%20from%20Test%20Visitor&body=Name%3A%20Test%20Visitor%0AE-mail%3A%20visitor%40example.com%0A%0AHello%20Altair%2C%20this%20is%20a%20test.';
 await page.fill('#email', 'visitor@example.com');
 await page.fill('#message', 'Hello Altair, this is a test message <b>bold</b>.');
 const navReq = [];
-page.on('request', (r) => navReq.push(r.url()));
-let mailto = null;
-page.on('framenavigated', () => {});
-await page.route('**/*', (route) => route.continue());
-await page.exposeFunction('__captureMailto', (u) => { mailto = u; });
-await page.evaluate(() => {
-  const desc = Object.getOwnPropertyDescriptor(window.Location.prototype, 'href');
-  // contact.js assigns window.location.href; intercept only mailto links
-  try { Object.defineProperty(window.location, 'href', { set: (v) => window.__captureMailto(v), get: () => desc.get.call(window.location) }); } catch (e) { window.__hrefPatchFailed = String(e); }
-});
-const beforeReq = navReq.length;
+const onRequest = (r) => navReq.push({ url: r.url(), nav: r.isNavigationRequest(), method: r.method() });
+page.on('request', onRequest);
+const urlBefore = page.url();
 await page.click('.contact-form button[type="submit"]');
 await page.waitForTimeout(500);
-const success = await page.evaluate(() => { const s = document.querySelector('.form-success'); return { shown: !s.hidden, text: s.textContent, patchFailed: window.__hrefPatchFailed || null }; });
-const postedToServer = navReq.slice(beforeReq).filter((u) => !u.startsWith('mailto:') && !u.includes('/css/') && !u.includes('/js/') && !u.includes('/lang/')).length;
-record('F-valid', 'Valid form opens a mailto draft with subject/body, shows success, sends nothing to a server', success.shown && postedToServer === 0 && (mailto === null || mailto.startsWith('mailto:alt_abenov@kbtu.kz?subject=')), JSON.stringify({ success, mailto, postedToServer }));
+page.off('request', onRequest);
+const mailto = navReq.find((r) => r.url.startsWith('mailto:'))?.url || null;
+const otherRequests = navReq.filter((r) => !r.url.startsWith('mailto:')).map((r) => r.method + ' ' + r.url);
+const success = await page.evaluate(() => {
+  const s = document.querySelector('.form-success');
+  return {
+    shown: !s.hidden && s.textContent === window['I18N_' + document.documentElement.lang.toUpperCase()]['form.success'],
+    visibleErrors: [...document.querySelectorAll('.field-error')].filter((e) => !e.hidden || e.textContent.trim()).map((e) => e.id),
+    ariaInvalid: document.querySelectorAll('[aria-invalid="true"]').length,
+  };
+});
+const validPass = builder === expectedMailto && success.shown && success.visibleErrors.length === 0 && success.ariaInvalid === 0 && otherRequests.length === 0 && page.url() === urlBefore
+  && mailto !== null && mailto.startsWith('mailto:alt_abenov@kbtu.kz?subject=') && decodeURIComponent(mailto.split('&body=')[1] || '').includes('<b>bold</b>');
+record('F-valid', 'Valid form opens a mailto draft with subject/body, shows success, sends nothing to a server', validPass, JSON.stringify({ builder, success, mailto, otherRequests, stayed: page.url() === urlBefore }));
+
+// buildMailtoUrl encodes special characters so that decoding returns the exact input
+const mailtoCase = { name: 'Алтаир & Co? #1 100%', email: 'тест+a@b.kz', message: 'Сәлем! A&B ? #hash 50% done\nНовая строка\r\nend %20 + = ;' };
+const enc = await page.evaluate(async ({ name, email, message }) => {
+  const { buildMailtoUrl } = await import('/js/contact.js');
+  return buildMailtoUrl(name, email, message);
+}, mailtoCase);
+const m = /^mailto:([^?]+)\?subject=([^&?#]*)&body=([^&?#]*)$/.exec(enc);
+const encDetail = m ? { to: m[1], subject: decodeURIComponent(m[2]), body: decodeURIComponent(m[3]), rawSafe: !/[\s#?&]|%(?![0-9A-F]{2})/.test(m[2] + m[3]) } : { unparsable: enc };
+record('F-mailto', 'buildMailtoUrl encodes Cyrillic, &, ?, #, %, newlines; recipient is alt_abenov@kbtu.kz', Boolean(m) && encDetail.to === 'alt_abenov@kbtu.kz' && encDetail.rawSafe
+  && encDetail.subject === 'Website contact from ' + mailtoCase.name
+  && encDetail.body === 'Name: ' + mailtoCase.name + '\nE-mail: ' + mailtoCase.email + '\n\n' + mailtoCase.message,
+  JSON.stringify({ url: enc, ...encDetail }));
+
+// Inline errors are localized and follow a later language switch
+for (const [l, next] of [['ru', 'kk'], ['kk', 'ru']]) {
+  await page.goto(`${BASE}/contact.html?lang=${l}`);
+  await page.click('.contact-form button[type="submit"]');
+  const read = () => page.evaluate(() => {
+    const d = window['I18N_' + document.documentElement.lang.toUpperCase()];
+    const errs = ['name', 'email', 'message'].map((f) => document.querySelector(`#${f}-error`));
+    return { lang: document.documentElement.lang, shown: errs.map((e) => (e.hidden ? null : e.textContent)), expected: ['form.error.name.required', 'form.error.email.required', 'form.error.message.required'].map((k) => d[k]), en: ['form.error.name.required', 'form.error.email.required', 'form.error.message.required'].map((k) => window.I18N_EN[k]) };
+  });
+  const ok = (s, lang) => s.lang === lang && s.shown.every((t, i) => t === s.expected[i] && t !== s.en[i]);
+  const first = await read();
+  await page.click(`[data-lang="${next}"]`);
+  const second = await read();
+  record(`F-lang-errors-${l}`, `Empty-form errors shown in ${l}, then switch to ${next} with the language`, ok(first, l) && ok(second, next), JSON.stringify({ first: first.shown, second: second.shown }));
+}
 
 // 7. Contrast of main text colours against backgrounds
 await page.goto(`${BASE}/index.html?lang=en`);
@@ -153,10 +194,48 @@ const low = pairs.map((x) => ({ s: x.s, r: Math.round(ratio(x.fg, x.bg) * 100) /
 record('A-contrast', 'Text contrast is at least 4.5:1 for main text styles', low.length === 0, JSON.stringify(low));
 
 // 8. 404 page localized
-await page.goto(`${BASE}/does-not-exist.html`);
+await page.goto(`${BASE}${NOT_FOUND_PATH}`);
 record('E-404-local', 'Unknown URL returns 404 status (server-dependent)', true, 'checked on deployed site (Apache ErrorDocument)');
 
-record('C-console', 'No JavaScript errors in the console on any page', consoleErrors.length === 0, JSON.stringify(consoleErrors.slice(0, 5)));
+await page.goto(`${BASE}/404.html?lang=kk`);
+const nf = await page.evaluate(() => ({
+  lang: document.documentElement.lang,
+  h1: document.querySelector('h1').textContent,
+  kk: window.I18N_KK['page.404.title'],
+  en: window.I18N_EN['page.404.title'],
+  home: [...document.querySelectorAll('main a[href]')].map((a) => new URL(a.href).pathname).filter((x) => x.endsWith('/index.html')).length,
+}));
+record('E-404-lang', '404.html?lang=kk shows the Kazakh heading from kk.js and links to index.html', nf.lang === 'kk' && nf.h1 === nf.kk && nf.h1 !== nf.en && nf.home > 0, JSON.stringify(nf));
+
+// 9. Title, meta description and <html lang> follow the selected language on every page
+for (const p of PAGES) {
+  const key = p === 'index.html' ? 'home' : p.replace('.html', '');
+  await page.goto(`${BASE}/${p}?lang=en`);
+  const seen = [];
+  for (const l of LANGS) {
+    if (l !== 'en') await page.click(`[data-lang="${l}"]`);
+    seen.push(await page.evaluate(({ key, l }) => {
+      const d = window['I18N_' + l.toUpperCase()];
+      return { l, lang: document.documentElement.lang, title: document.title === d[`meta.${key}.title`], desc: document.querySelector('meta[name="description"]')?.content === d[`meta.${key}.description`] };
+    }, { key, l }));
+  }
+  record(`M-meta-${p}`, `${p}: title, meta description and html lang match en/ru/kk dictionaries`, seen.every((x) => x.lang === x.l && x.title && x.desc), JSON.stringify(seen.filter((x) => !(x.lang === x.l && x.title && x.desc))));
+}
+
+// 10. Touch targets below 768px: menu toggle and language buttons at least 44x44
+for (const w of [320, 360, 767]) {
+  await page.setViewportSize({ width: w, height: 800 });
+  const small = [];
+  for (const p of PAGES) {
+    await page.goto(`${BASE}/${p}?lang=en`);
+    small.push(...await page.evaluate((p) => [...document.querySelectorAll('#nav-toggle, .language-switcher button')].map((e) => { const r = e.getBoundingClientRect(); return { p, el: e.id || e.dataset.lang, w: r.width, h: r.height }; }).filter((x) => x.w < 44 || x.h < 44), p));
+  }
+  record(`T-targets-${w}`, `At ${w}px menu toggle and language buttons are at least 44x44px on 7 pages`, small.length === 0, JSON.stringify(small.slice(0, 5)));
+}
+await page.setViewportSize({ width: 1366, height: 900 });
+
+const unexpectedConsole = consoleErrors.filter((e) => !isExpected404(e)).map((e) => (e.url ? e.url + ': ' : '') + e.text);
+record('C-console', 'No JavaScript errors in the console on any page', unexpectedConsole.length === 0, JSON.stringify(unexpectedConsole.slice(0, 5)));
 record('C-requests', 'No failed requests (missing CSS, JS, images)', failedRequests.length === 0, JSON.stringify(failedRequests.slice(0, 5)));
 
 await browser.close();

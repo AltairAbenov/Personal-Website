@@ -7,6 +7,17 @@ A plain static personal website in Kazakh, Russian, and English. It uses semanti
 - npm run dev serves the site/ directory.
 - npm run build creates a static build in site/dist/.
 
+## Testing
+
+The automated checks in tests/site-checks.mjs drive Chromium through Playwright (expected to be installed already; no extra packages are needed) against a local server that serves site/ as the web root:
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1 --directory site   # in a second terminal
+npm test                                                          # or: node tests/site-checks.mjs <baseUrl> [results.json]
+```
+
+Each check prints PASS or FAIL with its ID (S-, L-, D-, R-, K-, F-, A-, E-, M-, T-, C-). Detailed results are written to test-results.json (or to the path given as the second argument), and the exit code is non-zero if any check fails. The tests only contact 127.0.0.1.
+
 ## Content and language behavior
 
 English is the HTML fallback. The language chooser accepts kk, ru, and en through the URL, then stores the selected language in the browser. Internal links keep the current language.

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite site",
     "build": "vite build site --outDir dist",
-    "preview": "vite preview site"
+    "preview": "vite preview site",
+    "test": "node tests/site-checks.mjs http://127.0.0.1:8080"
   },
   "devDependencies": {
     "vite": "^5.4.2"
