@@ -1,4 +1,4 @@
-import { t } from './i18n.js?v=1.3';
+import { t } from './i18n.js?v=1.4';
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

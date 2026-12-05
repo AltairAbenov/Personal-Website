@@ -1,6 +1,6 @@
-import '../lang/en.js?v=1.3';
-import '../lang/ru.js?v=1.3';
-import '../lang/kk.js?v=1.3';
+import '../lang/en.js?v=1.4';
+import '../lang/ru.js?v=1.4';
+import '../lang/kk.js?v=1.4';
 
 const dictionaries = { en: window.I18N_EN, ru: window.I18N_RU, kk: window.I18N_KK };
 const languageQuery = /^(kk|ru|en)$/;
