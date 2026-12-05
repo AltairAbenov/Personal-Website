@@ -1,5 +1,5 @@
-import { initI18n, t } from './i18n.js?v=1.2';
-import { setupContactForm } from './contact.js?v=1.2';
+import { initI18n, t } from './i18n.js?v=1.3';
+import { setupContactForm } from './contact.js?v=1.3';
 
 function setupMenu() {
   const button = document.querySelector('#nav-toggle');
@@ -25,7 +25,28 @@ function setupMenu() {
   window.addEventListener('languagechange', () => button.setAttribute('aria-label', t(button.dataset.i18n)));
 }
 
+// Shadow under the sticky header once the page is scrolled.
+function setupHeaderShadow() {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  const update = () => header.classList.toggle('is-scrolled', window.scrollY > 4);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
+// Soft fade when the language changes, so the new text does not just jump in.
+function setupLanguageFade() {
+  window.addEventListener('languagechange', () => {
+    const root = document.documentElement;
+    root.classList.remove('lang-swap');
+    void root.offsetWidth; // restart the animation on repeated clicks
+    root.classList.add('lang-swap');
+  });
+}
+
 initI18n();
 setupMenu();
+setupHeaderShadow();
+setupLanguageFade();
 const contactForm = document.querySelector('.contact-form');
 if (contactForm instanceof HTMLFormElement) setupContactForm(contactForm);
